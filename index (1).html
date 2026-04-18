@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Osman Korkmaz — Fizik Araştırmacısı</title>
+<meta name="description" content="Sakarya Üniversitesi Fizik Bölümü öğrencisi. Nükleer fizik, radyasyon kalkanlama ve hesaplamalı fizik alanlarında TÜBİTAK destekli araştırmalar.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#07111f;--navy2:#0d1e35;--amber:#e8a020;--amber2:#f5c55a;--cream:#f5f0e8;--cream2:#ede6d8;--muted:#7a7a7a;--text:#1a1a1a}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;transition:background 0.4s,box-shadow 0.4s}
+nav.scrolled{background:rgba(245,240,232,0.95);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(0,0,0,0.07)}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:1.15rem;color:white;transition:color 0.4s}
+nav.scrolled .nav-logo{color:var(--navy)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);text-decoration:none;transition:color 0.2s;cursor:pointer}
+nav.scrolled .nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--amber)}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;background:var(--navy);overflow:hidden}
+canvas#particles{position:absolute;inset:0;pointer-events:none}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:6rem 3rem 4rem;width:100%}
+
+/* PHOTO */
+.photo-wrap{display:flex;justify-content:center}
+.photo-frame{position:relative;width:240px;height:240px}
+.photo-ring{position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(232,160,32,0.2);animation:spin 14s linear infinite}
+.photo-ring2{position:absolute;inset:-26px;border-radius:50%;border:1px dashed rgba(232,160,32,0.1);animation:spin 22s linear infinite reverse}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.photo-circle{width:240px;height:240px;border-radius:50%;background:var(--navy2);border:2px solid rgba(232,160,32,0.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;overflow:hidden;position:relative}
+/* Fotoğraf eklemek için: <img> tag'ini photo-circle içine koy, aşağıdaki placeholder'ı sil */
+.photo-initials{font-family:'DM Serif Display',serif;font-size:3rem;color:rgba(232,160,32,0.4);line-height:1}
+.photo-label{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.2)}
+.photo-glow{position:absolute;inset:-50px;border-radius:50%;background:radial-gradient(circle,rgba(232,160,32,0.05) 0%,transparent 65%);pointer-events:none}
+
+.hero-tag{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(232,160,32,0.35);padding:0.35rem 0.9rem;border-radius:20px;margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.8s 0.2s forwards}
+.tag-dot{width:6px;height:6px;border-radius:50%;background:var(--amber);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.4)}}
+.hero-name{font-family:'DM Serif Display',serif;font-size:clamp(2.6rem,4.5vw,4.2rem);line-height:1.08;color:white;opacity:0;animation:fadeUp 0.8s 0.4s forwards}
+.hero-name em{color:var(--amber);font-style:italic;display:block}
+.hero-sub{font-size:0.9rem;color:rgba(255,255,255,0.45);line-height:1.8;max-width:380px;margin-top:1rem;opacity:0;animation:fadeUp 0.8s 0.6s forwards}
+.hero-btns{display:flex;gap:1rem;margin-top:2.5rem;opacity:0;animation:fadeUp 0.8s 0.8s forwards;flex-wrap:wrap}
+.btn-p{background:var(--amber);color:var(--navy);border:none;padding:0.75rem 1.75rem;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:500;cursor:pointer;transition:all 0.2s;text-decoration:none;display:inline-block}
+.btn-p:hover{background:var(--amber2);transform:translateY(-2px);box-shadow:0 8px 20px rgba(232,160,32,0.35)}
+.btn-o{background:transparent;color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.2);padding:0.75rem 1.75rem;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:0.85rem;cursor:pointer;transition:all 0.2s;text-decoration:none;display:inline-block}
+.btn-o:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-2px)}
+
+.scroll-ind{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.4rem;cursor:pointer}
+.scroll-ind span{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.3)}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(232,160,32,0.6),transparent);animation:scrollAnim 2s infinite}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s,transform 0.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:0.1s}.rd2{transition-delay:0.2s}.rd3{transition-delay:0.3s}
+
+section{padding:5.5rem 3rem}
+.eyebrow{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--amber);font-weight:500;margin-bottom:0.75rem}
+.sec-title{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.15;color:var(--navy)}
+
+/* COUNTERS */
+#counters{background:var(--navy2);padding:3.5rem 3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
+.counter-num{font-family:'DM Serif Display',serif;font-size:2.8rem;color:var(--amber);line-height:1;display:block}
+.counter-label{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:0.4rem}
+
+/* ABOUT */
+#about{background:var(--cream);display:grid;grid-template-columns:2fr 3fr;gap:5rem;align-items:start}
+.about-body{color:#555;line-height:1.85;font-size:0.93rem;margin-bottom:1.25rem}
+.skills-list{display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.5rem}
+.skill-chip{font-size:0.75rem;background:var(--cream2);color:var(--navy);padding:0.3rem 0.8rem;border-radius:3px;border:1px solid rgba(0,0,0,0.07);transition:all 0.2s;cursor:default}
+.skill-chip:hover{background:var(--navy);color:var(--amber);transform:translateY(-2px)}
+
+/* PROJECTS */
+#projects{background:var(--navy)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.25rem;margin-top:2.5rem}
+.project-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:1.75rem;transition:all 0.3s;cursor:default;position:relative;overflow:hidden}
+.project-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,160,32,0.06) 0%,transparent 60%);opacity:0;transition:opacity 0.3s}
+.project-card:hover{border-color:rgba(232,160,32,0.3);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.3)}
+.project-card:hover::before{opacity:1}
+.proj-badge{font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--amber);font-weight:500;margin-bottom:0.9rem}
+.proj-title{font-family:'DM Serif Display',serif;font-size:1.05rem;color:white;margin-bottom:0.55rem;line-height:1.35}
+.proj-desc{font-size:0.79rem;color:rgba(255,255,255,0.45);line-height:1.75}
+.proj-role{display:inline-block;font-size:0.68rem;margin-top:0.75rem;padding:0.2rem 0.6rem;border-radius:3px;font-weight:500}
+.role-pm{background:rgba(232,160,32,0.15);color:rgba(232,160,32,0.9)}
+.role-b{background:rgba(93,202,165,0.12);color:rgba(93,202,165,0.85)}
+.role-a{background:rgba(255,100,100,0.12);color:rgba(255,150,150,0.9)}
+
+/* BLOG */
+#blog{background:var(--cream2)}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.25rem;margin-top:2rem}
+.blog-card{background:white;border-radius:8px;padding:1.75rem;border:1px solid rgba(0,0,0,0.06);transition:all 0.3s;cursor:pointer;position:relative;overflow:hidden}
+.blog-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--amber);transform:scaleX(0);transition:transform 0.3s;transform-origin:left}
+.blog-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,0.1)}
+.blog-card:hover::after{transform:scaleX(1)}
+.blog-cat{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;margin-bottom:0.85rem;display:inline-block;padding:0.2rem 0.6rem;border-radius:3px}
+.cat-phys{background:rgba(232,160,32,0.12);color:#a06800}
+.cat-pers{background:rgba(255,80,120,0.1);color:#b03060}
+.cat-tech{background:rgba(60,100,255,0.08);color:#2040a0}
+.blog-title{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--navy);margin-bottom:0.6rem;line-height:1.4}
+.blog-excerpt{font-size:0.8rem;color:var(--muted);line-height:1.75;margin-bottom:1rem}
+.blog-meta{display:flex;align-items:center;justify-content:space-between}
+.blog-date{font-size:0.72rem;color:var(--muted)}
+.blog-arrow{font-size:0.85rem;color:var(--muted);transition:all 0.2s;display:inline-block}
+.blog-card:hover .blog-arrow{color:var(--amber);transform:translateX(4px)}
+
+/* PUBLICATIONS */
+#publications{background:var(--cream)}
+.pub-item{border-left:2px solid var(--amber);padding:1.25rem 1.5rem;margin-bottom:1.2rem;background:white;border-radius:0 8px 8px 0;transition:all 0.25s;cursor:default}
+.pub-item:hover{transform:translateX(6px);box-shadow:4px 4px 20px rgba(0,0,0,0.07)}
+.pub-journal{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--amber);font-weight:500;margin-bottom:0.35rem}
+.pub-title{font-size:0.92rem;color:var(--navy);font-weight:500;margin-bottom:0.25rem;line-height:1.4}
+.pub-authors{font-size:0.8rem;color:var(--muted)}
+.pub-status{display:inline-block;font-size:0.68rem;background:#edf7f0;color:#1a7a47;padding:0.2rem 0.6rem;border-radius:3px;margin-top:0.5rem;font-weight:500}
+
+/* CONTACT */
+#contact{background:var(--navy);text-align:center;padding:6rem 3rem}
+.contact-title{font-family:'DM Serif Display',serif;font-size:clamp(2rem,4vw,3.2rem);color:white;margin-bottom:0.75rem}
+.contact-sub{color:rgba(255,255,255,0.4);font-size:0.9rem;margin-bottom:2.5rem}
+.contact-links{display:flex;justify-content:center;gap:0.85rem;flex-wrap:wrap}
+.contact-link{display:flex;align-items:center;gap:0.5rem;padding:0.7rem 1.5rem;border:1px solid rgba(255,255,255,0.12);border-radius:4px;color:rgba(255,255,255,0.65);font-size:0.82rem;text-decoration:none;transition:all 0.25s}
+.contact-link:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-2px);box-shadow:0 6px 16px rgba(232,160,32,0.15)}
+
+footer{background:var(--navy);border-top:1px solid rgba(255,255,255,0.05);text-align:center;padding:1.5rem;font-size:0.75rem;color:rgba(255,255,255,0.2)}
+
+@media(max-width:768px){
+  .hero-inner,#about{grid-template-columns:1fr}
+  .photo-wrap{order:-1}
+  #counters{grid-template-columns:repeat(2,1fr)}
+  nav{padding:1rem 1.25rem}
+  .nav-links{gap:1rem}
+  section{padding:3.5rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-logo">Osman Korkmaz</div>
+  <ul class="nav-links">
+    <li><a href="#about">Hakkımda</a></li>
+    <li><a href="#projects">Projeler</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">İletişim</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="particles"></canvas>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag"><span class="tag-dot"></span>Fizik Araştırmacısı · Sakarya</div>
+      <h1 class="hero-name">Osman<em>Korkmaz</em></h1>
+      <p class="hero-sub">Sakarya Üniversitesi Fizik Bölümü 4. sınıf öğrencisi. Nükleer fizik, radyasyon kalkanlama ve hesaplamalı fizik alanlarında TÜBİTAK destekli araştırmalar yürütüyorum.</p>
+      <div class="hero-btns">
+        <!-- CV indirme için: href="cv.pdf" yap ve CV dosyasını aynı klasöre koy -->
+        <a class="btn-p" href="mailto:krkosmn@gmail.com">İletişime Geç</a>
+        <a class="btn-o" href="#projects">Araştırmalarım →</a>
+      </div>
+    </div>
+    <div class="photo-wrap">
+      <div class="photo-frame">
+        <div class="photo-ring"></div>
+        <div class="photo-ring2"></div>
+        <div class="photo-circle" id="photo-circle">
+          <img src="foto.png" alt="Osman Korkmaz" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
+        </div>
+        <div class="photo-glow"></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-ind" onclick="document.getElementById('counters').scrollIntoView({behavior:'smooth'})">
+    <span>Keşfet</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- SAYAÇLAR -->
+<div id="counters">
+  <div class="reveal"><span class="counter-num" data-target="5">0</span><div class="counter-label">TÜBİTAK Projesi</div></div>
+  <div class="reveal rd1"><span class="counter-num" data-target="1">0</span><div class="counter-label">Q2 Yayın</div></div>
+  <div class="reveal rd2"><span class="counter-num" data-target="2">0</span><div class="counter-label">Konferans</div></div>
+  <div class="reveal rd3"><span class="counter-num" data-target="4">0</span><div class="counter-label">Programlama Dili</div></div>
+</div>
+
+<!-- HAKKIMDA -->
+<section id="about">
+  <div>
+    <div class="eyebrow reveal">Hakkımda</div>
+    <h2 class="sec-title reveal rd1">Nükleer fizik,<br>simülasyon<br>ve cam</h2>
+  </div>
+  <div>
+    <p class="about-body reveal">Araştırma ilgi alanlarım nükleer fizik, hesaplamalı fizik ve radyasyon kalkanlama üzerine yoğunlaşmaktadır. TÜBİTAK 3501, 2209-A, 2209-B, 1001 ve 1002 projelerinde bursiyer ve proje yöneticisi olarak görev aldım.</p>
+    <p class="about-body reveal rd1">FLUKA simülasyonları, Geant4, MATLAB ve yapay sinir ağı modelleri üzerine deneyim edindim. Sakarya Üniversitesi Öğrenci Fizik Kulübü Başkanlığı görevini 2023–2025 yılları arasında yürüttüm.</p>
+    <div class="skills-list reveal rd2">
+      <span class="skill-chip">Geant4</span>
+      <span class="skill-chip">FLUKA</span>
+      <span class="skill-chip">MATLAB</span>
+      <span class="skill-chip">Python</span>
+      <span class="skill-chip">OOP</span>
+      <span class="skill-chip">Monte Carlo</span>
+      <span class="skill-chip">Yapay Sinir Ağı</span>
+      <span class="skill-chip">NaI(Tl) Dedektör</span>
+      <span class="skill-chip">HVL / TVL / MFP</span>
+      <span class="skill-chip">WO₃ Cam</span>
+      <span class="skill-chip">Tenis 🎾</span>
+      <span class="skill-chip">Futbol ⚽</span>
+      <span class="skill-chip">Fotoğrafçılık 📷</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROJELER -->
+<section id="projects">
+  <div class="eyebrow reveal" style="color:rgba(232,160,32,0.8)">Projeler</div>
+  <h2 class="sec-title reveal rd1" style="color:white">TÜBİTAK Araştırmaları</h2>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="proj-badge">TÜBİTAK 2209-B</div>
+      <div class="proj-title">WO₃ Katkılı Cam Frit — Gama Kalkanlama</div>
+      <p class="proj-desc">Yeniden işlenebilir cam frit sistemine WO₃ eklenerek amber ton elde edilmesi ve gama kalkanlaşması özelliklerinin incelenmesi. Akcoat A.Ş. iş birliği.</p>
+      <span class="proj-role role-pm">Proje Yöneticisi</span>
+    </div>
+    <div class="project-card reveal rd1">
+      <div class="proj-badge">TÜBİTAK 2209-A</div>
+      <div class="proj-title">Yapay Sinir Ağı — Dev Dipol Rezonans</div>
+      <p class="proj-desc">Yapay sinir ağlarının güncel nükleer fizik problemlerine uygulanması: tek kütleli lantanidlerde GDR örneği.</p>
+      <span class="proj-role role-pm">Proje Yöneticisi</span>
+    </div>
+    <div class="project-card reveal rd2">
+      <div class="proj-badge">TÜBİTAK 3501</div>
+      <div class="proj-title">E2 Geçiş İhtimalleri — Mikroskobik Teori</div>
+      <p class="proj-desc">Tek-A'lı deforme çekirdeklerde taban duruma E2 geçiş ihtimallerinin hesabı için mikroskobik teori. Nadir toprak bölgesi uygulamaları.</p>
+      <span class="proj-role role-a">Aktif Bursiyer</span>
+    </div>
+    <div class="project-card reveal">
+      <div class="proj-badge">TÜBİTAK 1002</div>
+      <div class="proj-title">Yapay Zekâ — Foto-Nükleer Toplam Kuralları</div>
+      <p class="proj-desc">YZ yöntemleriyle aktinid bölgesindeki tek-A deformeli çekirdeklerin foto-nükleer toplam kurallarının tahmini.</p>
+      <span class="proj-role role-b">Bursiyer</span>
+    </div>
+    <div class="project-card reveal rd1">
+      <div class="proj-badge">TÜBİTAK 1001</div>
+      <div class="proj-title">Jiromanyetik Faktörler — Mikroskobik Teori</div>
+      <p class="proj-desc">Tek kütleli deforme çekirdeklerin kolektif jiromanyetik faktörlerinin mikroskobik teorisi ve nükleer gR sistematiği.</p>
+      <span class="proj-role role-b">Bursiyer</span>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" style="background:var(--cream2)">
+  <div class="eyebrow reveal">Blog</div>
+  <h2 class="sec-title reveal rd1">Notlar &amp; düşünceler</h2>
+  <div class="blog-grid">
+    <!--
+      YENİ YAZI EKLEMEK İÇİN:
+      Aşağıdaki bir blog-card bloğunu kopyala, içeriğini değiştir.
+      blog-date kısmına tarihi yaz, örn: "Nisan 2025"
+    -->
+    <div class="blog-card reveal">
+      <span class="blog-cat cat-phys">Fizik</span>
+      <div class="blog-title">Geant4 ile Monte Carlo: Dedektörden Simülasyona</div>
+      <p class="blog-excerpt">Gerçek bir NaI(Tl) ölçümünü Geant4'te nasıl modelliyorum? Lambert-Beer yasasından HVL hesabına adım adım...</p>
+      <div class="blog-meta"><span class="blog-date">Yakında</span><span class="blog-arrow">→</span></div>
+    </div>
+    <div class="blog-card reveal rd1">
+      <span class="blog-cat cat-phys">Araştırma</span>
+      <div class="blog-title">WO₃ ve Cam: Renk mi, Kalkan mı?</div>
+      <p class="blog-excerpt">Amber tonlu cam üretmek için Fe-S yönteminin yerini WO₃ neden alabilir? Optik ve radyasyon özelliklerini karşılaştırıyorum...</p>
+      <div class="blog-meta"><span class="blog-date">Yakında</span><span class="blog-arrow">→</span></div>
+    </div>
+    <div class="blog-card reveal rd2">
+      <span class="blog-cat cat-pers">Kişisel</span>
+      <div class="blog-title">Bodrum'da Fizik Kongresi: İlk Sözlü Sunum</div>
+      <p class="blog-excerpt">TFD 40. Uluslararası Kongresi'nde ilk kez sözlü sunum yaptım. Sahneye çıkmadan önceki o anı anlatmak istiyorum...</p>
+      <div class="blog-meta"><span class="blog-date">Yakında</span><span class="blog-arrow">→</span></div>
+    </div>
+    <div class="blog-card reveal rd3">
+      <span class="blog-cat cat-tech">Teknoloji</span>
+      <div class="blog-title">Fizikçi Gözüyle Python: 100 Günlük Serüven</div>
+      <p class="blog-excerpt">Udemy'deki 100 günlük Python kampından öğrendiklerim. Fizik problemlerini kodla çözmek hem keyifli hem de düşündürücü...</p>
+      <div class="blog-meta"><span class="blog-date">Yakında</span><span class="blog-arrow">→</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- YAYINLAR -->
+<section id="publications" style="background:var(--cream)">
+  <div class="eyebrow reveal">Yayınlar</div>
+  <h2 class="sec-title reveal rd1" style="margin-bottom:2rem">Akademik Çıktılar</h2>
+  <div class="pub-item reveal rd2">
+    <div class="pub-journal">Journal of Asian Ceramic Societies · Q2 · 2025</div>
+    <div class="pub-title">WO₃ Katkısının Cam Sistemlerinde Optik ve Radyasyon Kalkan Özelliklerine Etkisi</div>
+    <div class="pub-authors">O. Korkmaz, E. TABAR, H. YAKUT ve diğerleri</div>
+    <span class="pub-status">✓ Kabul Edildi</span>
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+<section id="contact">
+  <div class="eyebrow reveal" style="color:rgba(232,160,32,0.75)">İletişim</div>
+  <h2 class="contact-title reveal rd1">Selamlaşalım</h2>
+  <p class="contact-sub reveal rd2">Araştırma iş birlikleri, projeler veya sorularınız için.</p>
+  <div class="contact-links reveal rd3">
+    <a class="contact-link" href="mailto:krkosmn@gmail.com">✉ krkosmn@gmail.com</a>
+    <a class="contact-link" href="tel:+905303936340">📞 +90 530 393 63 40</a>
+    <a class="contact-link">📍 Sakarya, Türkiye</a>
+  </div>
+</section>
+
+<footer>© 2025 Osman Korkmaz · Sakarya Üniversitesi Fizik Bölümü</footer>
+
+<script>
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+  });
+});
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Particles
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resize() { W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight; }
+resize();
+window.addEventListener('resize', resize);
+class P {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W; this.y = Math.random() * H;
+    this.r = Math.random() * 1.4 + 0.3; this.alpha = Math.random() * 0.35 + 0.05;
+    this.vx = (Math.random() - 0.5) * 0.25; this.vy = -Math.random() * 0.45 - 0.08;
+    this.life = Math.random() * 200 + 100; this.maxLife = this.life;
+  }
+  draw() {
+    this.life--; if (this.life <= 0) this.reset();
+    this.x += this.vx; this.y += this.vy;
+    ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(232,160,32,${this.alpha * (this.life / this.maxLife)})`; ctx.fill();
+  }
+}
+const parts = Array.from({length: 80}, () => new P());
+function anim() { ctx.clearRect(0, 0, W, H); parts.forEach(p => p.draw()); requestAnimationFrame(anim); }
+anim();
+
+// Reveal on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.1});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Counter animation
+function animCount(el, target) {
+  const s = performance.now(), d = 1600;
+  const step = now => {
+    const p = Math.min((now - s) / d, 1), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(e * target);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const cobs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.dataset.done) {
+      e.target.dataset.done = '1';
+      e.target.querySelectorAll('.counter-num').forEach(n => animCount(n, +n.dataset.target));
+    }
+  });
+}, {threshold: 0.3});
+document.querySelectorAll('#counters').forEach(el => cobs.observe(el));
+</script>
+</body>
+</html>
